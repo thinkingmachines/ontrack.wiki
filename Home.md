@@ -25,4 +25,4 @@ Read more about our pilot test [here](http://stories.thinkingmachin.es/ontrackph
 With the FOI bill and the increasing reliance on technology, a massive amount of data is expected to emerge over the next few years. A speedy, automated record-matching system is required to catch up with decades of data and effortlessly keep up with the data produced daily.
 
 ## How to use OnTrack?
-If you know what you're doing, the [README](https://github.com/thinkingmachines/ontrack/wiki/README)'s the place for you. If you need a bit more guidance, head over to [installatation](https://github.com/thinkingmachines/ontrack/wiki/Installation) then [Sample usage](https://github.com/thinkingmachines/ontrack/wiki/Module:-IO).
+If you know what you're doing, the [README](https://github.com/thinkingmachines/ontrack/wiki/README)'s the place for you. If you need a bit more guidance, head over to [installatation](https://github.com/thinkingmachines/ontrack/wiki/Installation) then [sample usage](https://github.com/thinkingmachines/ontrack/wiki/Module:-IO).
