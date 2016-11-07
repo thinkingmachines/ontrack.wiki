@@ -6,40 +6,30 @@ This repo contains a collection of text cleaner scripts and matcher classes.
 
 ## Code Example
 
+#### 1. Load the query database (dbA) and search space database (dbB).
+```python
+dfA = read('path_to_dbA.csv')
+dfB = read('path_to_dbB.csv')
+```  
+Alternatively, dbA can also be a list of queries.
+```python
+dfA = ['Query1', 'Query2', 'Query3']
+```
+
+#### 2. Find matches.
+
+```python
+a = find_exact(dfA, dfB) #uses string searcher
+b = find_closest(dfA, dfB) #uses cosine matcher
+``` 
+#### All together
 This example will find records matching "Rehabilitation/Reconstruction/Removal of Gravel on Bulacan, Road. North km+1993-km+384" in the database **path-to-file.csv**. 
-#### 1. Prepare text query.
 ```python
-from text_cleaners import clean_text
-    
-query = "Rehabilitation/Reconstruction/Removal of Gravel on Bulacan, Road. North km+1993-km+384"  
-coreQuery = clean_text(query)
-print coreQuery
+dfA = ['Rehabilitation/Reconstruction/Removal of Gravel on Bulacan, Road. North km+1993-km+384']
+dfB = 'path-to-file.csv'
+matches = find_closest(dfA, dfB)
+```
 
->>> "rehabilit reconstruct remov gravel bulacan road north km 1993 km 384"
-```
-#### 2. Create String Searcher and Cosine Matcher objects.
-```python
-from string_searcher import StringSearcher  
-from cosine_matcher import CosineMatcher  
-
-str_search = StringSearcher()  
-cos_match = CosineMatcher()
-```
-#### 3. Set search space corpus.
-```python
-str_search.set_corpus('path-to-file.csv')  
-cos_match.train('path-to-file.csv', train_on='column_name')
-```
-#### 4. Find records with exact, case-insensitive substring matches from a specific column in the corpus.
-```python
-matches1 = str_search.find('Query String', on='column_name')
-print matches1
-```
-#### 5. Find top 5 records with the highest cosine similarity score.
-```python
-matches2 = cos_match.check_matches(clean_query, 5)
-print matches2
-```
 ## Motivation
 
 OnTrack tackles the problem of huge numbers of unmatched, messy records across government data silos by automating the matching process. In half an hour, the current version of OnTrack is able to accurately shortlist 85% of the records manually matched in 15 work-months.
@@ -56,6 +46,7 @@ pip install git+https://github.com/thinkingmachines/ontrack
 Stephanie Sy  
 Ray Dino  
 Jose Araneta  
+Gilian Uy
 Contact us at <hello@thinkingmachines>.
 
 ## License
