@@ -1,23 +1,26 @@
-The string searcher allows you to find exact or [regex](https://github.com/thinkingmachines/ontrack/wiki/String-searcher#regex) matches.
+The string searcher allows you to find exact or [regex](https://github.com/thinkingmachines/ontrack/wiki/String-searcher#regex) matches. This is recommended to be used when looking for dfA's reference IDs somewhere in the description column of dfB.
 
 ## Usage
-Preliminary commands:
+String searcher is in progress. The exact search `es_find` function is used in `find_exact` in [io.py](https://github.com/thinkingmachines/ontrack/wiki/Module:-IO). 
+
+**Sample use**
+Import the search space database and select the columns which contain vital information. If using multiple columns, write them as _['Col1', 'Col2', 'Col3']_.
+
 ```python
-from string_searcher import StringSearcher
-deptA = StringSearcher()
-```
-Set the filepath of department A's database.
-```python
-deptA.set_corpus('path-to-file.csv')
-```
-It's now ready for your searches! Remember to use [clean_text](https://github.com/thinkingmachines/ontrack/wiki/Text-cleaners) on your query if the search space database has been cleaned!
-###Single string search
-Set the parameter 'on' to the csv column you want to search on. If using multiple columns, write them as _['Col1', 'Col2', 'Col3']_.
-```python
-print deptA.find('Query String', on='column_name')
+from io import read, clean_subset
+db = read('path-to-file.csv')
+db = clean_subset(db, _['Col1', 'Col2', 'Col3']_)
 ```
 
-# NOTE: HAVE TO MAKE EASY TO USE METHODS FOR MULTIPLE STRINGS AND DATABASES.
+It's now ready for your searches! Remember to use [clean_text](https://github.com/thinkingmachines/ontrack/wiki/Text-cleaners) on your query since the search space database has been cleaned!
+###Single string search
+```python
+from text_cleaners import clean_text
+
+query = 'Improvement of Thinking Machines Data Science 2016'
+clean_query = clean_text(query)
+matches = es_find(db, clean_query, regex=False)
+```
 
 ## Regex
 Regex, short for _regular expressions_, is a set of codes to represent patterns in text. This enables you to target information like phone numbers (09 followed by seven other numbers), email-addresses (alphanumeric @ alphanumeric .com), and or other things particular to your dataset.
